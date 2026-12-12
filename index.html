@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Networking Basics Interview Practice</title>
+<meta name="claude:search" content="An interactive multiple-choice practice quiz with 30 questions on Cisco Networking Basics chapters 1 to 4. Pick a chapter or a mixed final exam, get instant green or red feedback with explanations, see a score summary, and retry only missed questions. Blue tech-style design, similar to a flashcard or exam trainer.">
+<style>
+:root{--bg:#f2f6fc;--card:#fff;--text:#0f2038;--muted:#5b6b82;--primary:#0b63ce;--primary2:#1e90ff;--border:#d5e0ef;--ok:#16a34a;--okbg:#e3f7ea;--bad:#dc2626;--badbg:#fde8e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1424;--card:#111f36;--text:#e6eefb;--muted:#9fb0c9;--primary:#3b8cf0;--primary2:#5db0ff;--border:#22364f;--ok:#4ade80;--okbg:#10321f;--bad:#f87171;--badbg:#3a1618}}
+:root[data-theme="dark"]{--bg:#0a1424;--card:#111f36;--text:#e6eefb;--muted:#9fb0c9;--primary:#3b8cf0;--primary2:#5db0ff;--border:#22364f;--ok:#4ade80;--okbg:#10321f;--bad:#f87171;--badbg:#3a1618}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+header{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border-radius:16px;padding:22px 20px;margin-bottom:18px}
+header h1{margin:0 0 4px;font-size:1.4rem}
+header p{margin:0;opacity:.9;font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:14px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.modes{grid-template-columns:1fr}}
+button{font:inherit;cursor:pointer}
+.mode{background:var(--card);color:var(--text);border:1.5px solid var(--border);border-radius:12px;padding:14px;text-align:left}
+.mode:hover{border-color:var(--primary)}
+.mode b{display:block;color:var(--primary)}
+.mode span{font-size:.85rem;color:var(--muted)}
+.mode.all{grid-column:1/-1;background:var(--primary);color:#fff;border-color:var(--primary)}
+.mode.all b,.mode.all span{color:#fff}
+.bar{height:8px;background:var(--border);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--primary2));transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin:8px 0 14px}
+.tag{display:inline-block;background:var(--bg);color:var(--primary);border-radius:99px;padding:2px 10px;font-size:.78rem;font-weight:600;margin-bottom:8px}
+.q{font-size:1.08rem;font-weight:600;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--text);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:9px}
+.opt:hover:not(:disabled){border-color:var(--primary)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default;color:var(--text)}
+.exp{border-left:4px solid var(--primary);background:var(--bg);padding:10px 12px;border-radius:8px;margin-top:12px;font-size:.95rem}
+.exp strong.ok{color:var(--ok)}.exp strong.bad{color:var(--bad)}
+.primary{background:var(--primary);color:#fff;border:0;border-radius:10px;padding:12px 20px;font-weight:600}
+.ghost{background:transparent;color:var(--primary);border:1.5px solid var(--primary);border-radius:10px;padding:11px 20px;font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.score{font-size:3rem;font-weight:800;color:var(--primary);text-align:center;margin:4px 0}
+.center{text-align:center;color:var(--muted)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Networking Basics Interview Practice</h1><p>Cisco Networking Basics · Chapters 1–4 · 56 questions</p></header>
+
+<section id="home">
+<div class="card"><p style="margin-top:0"><b>Choose a practice mode</b></p>
+<div class="modes" id="modes"></div></div>
+</section>
+
+<section id="quiz" class="hidden">
+<div class="card">
+<div class="bar"><i id="pbar"></i></div>
+<div class="meta"><span id="pcount"></span><span id="pscore"></span></div>
+<span class="tag" id="qtag"></span>
+<p class="q" id="qtext"></p>
+<div id="opts"></div>
+<div id="exp" class="exp hidden"></div>
+<div class="row"><button class="primary hidden" id="next">Next</button><button class="ghost" id="quit">Exit</button></div>
+</div>
+</section>
+
+<section id="summary" class="hidden">
+<div class="card">
+<div class="score" id="pct"></div>
+<p class="center" id="detail"></p>
+<div class="row" style="justify-content:center">
+<button class="primary hidden" id="retry">Practice again only the questions I missed</button>
+<button class="ghost" id="home2">Back to menu</button>
+</div></div>
+</section>
+</div>
+
+<script>
+// [chapter, question, [options], correct index, explanation]
+var Q=[
+[1,"Which type of network typically covers a single home, school or office building?",["WAN","LAN","MAN over satellite","Internet backbone"],1,"A LAN (Local Area Network) spans a small geographic area such as a home or a building, and is usually owned and managed by one organization."],
+[1,"What best describes a WAN?",["A network limited to one room","A network that covers a wide geographic area, such as the Internet","A short-range wireless link between two phones","A cable that connects a PC to a switch"],1,"A WAN (Wide Area Network) connects LANs across large distances, often using service provider links. The Internet is the largest WAN."],
+[1,"What does a WLAN use to connect devices?",["Fiber-optic cables only","Radio waves through wireless access points","Coaxial cables","Electrical power lines only"],1,"A WLAN (Wireless LAN) uses radio waves, typically via an access point or wireless router, so devices connect without cables."],
+[1,"Which of the following is an intermediary device?",["Laptop","Network printer","Switch","IP phone"],2,"Intermediary devices such as switches, routers and access points connect end devices and forward data. Laptops, printers and phones are end devices."],
+[1,"What is Bandwidth?",["The actual measured speed of a transfer","The delay before data arrives","The maximum amount of data a medium can carry, measured in bits per second","The number of devices on a network"],2,"Bandwidth is the theoretical capacity of a medium (bps, Mbps, Gbps). The data actually delivered is called Throughput."],
+[1,"Why is Throughput usually lower than Bandwidth?",["Because Throughput measures only upload","Because it is the actual transfer rate and is affected by traffic, latency and errors","Because Bandwidth is measured in bytes","Because Throughput ignores the medium"],1,"Throughput is the real rate achieved. Congestion, device performance, latency and errors reduce it below the theoretical Bandwidth."],
+[1,"What does Latency describe?",["The total capacity of a link","The time delay for data to travel from source to destination","The number of hops in a topology","The signal strength of Wi-Fi"],1,"Latency is the delay in transmission. High latency hurts real-time applications such as video calls and online gaming."],
+[1,"In a network diagram, what does a cloud symbol usually represent?",["A wireless access point","A switch","The Internet or another network that is not detailed","A server farm in the same room"],2,"The cloud symbol is used to represent the Internet or any other network whose internal details are not relevant to the diagram."],
+[2,"In a Client-Server model, what is the role of the server?",["It only requests data","It provides resources and services to clients that request them","It connects only wireless devices","It encrypts every packet"],1,"Servers run service software (web, email, file) and respond to client requests. Clients request and use those services."],
+[2,"What is a key characteristic of a Peer-to-Peer network?",["A dedicated server is required","Each device can act as both client and server","It works only over fiber","It can only have 2 devices"],1,"In P2P, devices share resources directly with each other. It is simple and cheap, but less scalable and less secure than Client-Server."],
+[2,"What does a physical topology describe?",["How data flows logically between hosts","The IP addressing scheme","The physical layout of devices and cabling","The applications running on hosts"],2,"A physical topology shows where devices and cables are placed. A logical topology shows how data is passed between hosts."],
+[2,"What does a logical topology describe?",["The location of the wiring closet","How data moves across the network between devices","The color of the cables","The cable length"],1,"The logical topology describes the path data takes through the network, regardless of the physical layout."],
+[2,"Which cable type is the most common in LANs, uses twisted copper pairs and RJ-45 connectors?",["UTP","Coaxial","Single-mode fiber","Serial cable"],0,"UTP (Unshielded Twisted Pair) is inexpensive and widely used in Ethernet LANs. Twisting the pairs reduces interference."],
+[2,"Which medium uses light pulses and is immune to electromagnetic interference?",["UTP","Fiber-optic","STP","Coaxial"],1,"Fiber-optic cable carries light through glass or plastic. It supports long distances and high bandwidth with no EMI problems."],
+[2,"Where is Coaxial cable commonly used?",["Inside Wi-Fi access points","Cable TV and cable Internet connections","Connecting a keyboard to a PC","Wireless backhaul only"],1,"Coaxial cable has a central copper conductor with shielding, and is common for cable TV and broadband Internet."],
+[2,"How does STP differ from UTP?",["STP has extra shielding to reduce EMI","STP uses light instead of electricity","STP has no copper","STP is wireless"],0,"Shielded Twisted Pair adds a metallic shield around the pairs for better protection against interference, but it costs more and is harder to install."],
+[3,"How do cellular networks connect mobile devices?",["Through cell towers (base stations) that cover areas called cells","Only through Bluetooth","Through coaxial cables to each phone","Using only NFC tags"],0,"Cellular networks divide coverage into cells, each served by a tower. Devices connect to the nearest tower as they move."],
+[3,"Which IEEE standard family defines Wi-Fi?",["802.3","802.11","802.1Q","802.15"],1,"Wi-Fi is based on IEEE 802.11. IEEE 802.3 is Ethernet."],
+[3,"Which technology is designed for short-range Personal Area Networks, such as connecting headphones to a phone?",["Bluetooth","WAN","GPS","Fiber-optic"],0,"Bluetooth is a short-range wireless technology, typically up to about 10 meters, used for peripherals and accessories."],
+[3,"Which technology works at a very short distance (a few centimeters) and is used for contactless payments?",["Wi-Fi","NFC","Cellular","GPS"],1,"NFC (Near Field Communication) allows two devices to exchange data when almost touching, for example mobile payments."],
+[3,"How does GPS determine a device's location?",["By using signals from satellites","By using Ethernet cables","By using the DHCP server","By using the SSID"],0,"A GPS receiver calculates its position from signals sent by multiple satellites."],
+[3,"What is an SSID?",["The encryption key of the router","The name that identifies a wireless network","The IP address of the router","A type of cable"],1,"The SSID (Service Set Identifier) is the network name that users see when they look for Wi-Fi networks."],
+[3,"Which wireless security standard is the most secure of these options?",["Open (no security)","WEP","WPA2","WPA3"],3,"WPA3 is the newest and strongest. WPA2 is still widely used and acceptable, while WEP is outdated and easy to break."],
+[4,"Which functions does a typical home router combine?",["Router, switch and wireless access point","Only a firewall","Only a modem","Only a server"],0,"Home routers are multifunction devices: they route traffic to the Internet, provide switch ports for wired devices and a wireless access point."],
+[4,"What is the main job of DHCP on a home router?",["Translate names to IP addresses","Automatically assign IP addresses to devices on the LAN","Encrypt Wi-Fi traffic","Increase Bandwidth"],1,"DHCP (Dynamic Host Configuration Protocol) gives devices an IP address, subnet mask, default gateway and DNS settings automatically."],
+[4,"On a home router, what do you connect to the WAN (Internet) port?",["A printer","The modem or ISP connection","A laptop","A second switch only"],1,"The WAN port connects to the ISP through a modem. The LAN ports connect local devices such as PCs and switches."],
+[4,"Which of these is a private IPv4 address range commonly used on home networks?",["8.8.8.0/24","192.168.1.0/24","200.10.5.0/24","1.1.1.0/24"],1,"192.168.0.0/16 is a private range (RFC 1918). Home routers often use 192.168.1.0/24 or 192.168.0.0/24 and the router itself is usually .1."],
+[4,"In Packet Tracer 4.4, how do you make a PC get its address from the home router?",["Set IP Configuration to DHCP on the PC","Delete the router","Change the cable to coaxial","Set the SSID to the PC name"],0,"In the PC's Desktop > IP Configuration, choose DHCP so the Home Router assigns the IP settings automatically."],
+[4,"Which cable type usually connects a PC to a switch in the Packet Tracer home network?",["Copper straight-through","Fiber-optic crossover","Console rollover only","Coaxial to the PC"],0,"A copper straight-through Ethernet cable connects different device types, such as an end device to a switch or router LAN port."],
+[4,"After building the home network in Packet Tracer, how do you verify basic connectivity between two devices?",["Use ping from the Command Prompt","Restart the simulation until it works","Check only the cable color","Rename the devices"],0,"Ping sends ICMP echo requests. Successful replies confirm that IP connectivity exists between the two devices."],
+[1,"A smartphone, a smartwatch and wireless earbuds communicating within a few meters form which type of network?",["PAN","WAN","Extranet","Satellite network"],0,"A PAN (Personal Area Network) connects personal devices over a very short range, often using Bluetooth.","1.1 Network Types"],
+[1,"A company lets only its employees open internal web pages and tools. What is this private network called?",["Internet","Intranet","Public cloud","Hotspot"],1,"An intranet is a private network for one organization. An extranet gives controlled access to outside partners, while the Internet is public.","1.1 Network Types"],
+[1,"How are all kinds of data (text, voice, video) represented when sent across a network?",["As bits (binary 1s and 0s)","As IP addresses only","As SSIDs","As MAC addresses only"],0,"All data is encoded as bits. The medium carries them as electrical signals, light pulses or radio waves.","1.2 Data Transmission"],
+[1,"Large messages are divided into smaller pieces before they are sent. What are these pieces generally called?",["Packets","Gateways","Hotspots","Topologies"],0,"Splitting data into packets lets many conversations share the network, and only the lost pieces have to be resent.","1.2 Data Transmission"],
+[1,"A link has a Bandwidth of 1 Gbps, but a file transfer measures about 300 Mbps. What is the 300 Mbps value?",["Latency","Throughput","Topology","Frequency"],1,"Throughput is the actual rate achieved, and is usually lower than the Bandwidth because of congestion, errors and device limits.","1.3 Bandwidth and Throughput"],
+[1,"Which application is the most sensitive to high Latency?",["A video conference call","Downloading a software update","Backing up files overnight","Receiving an email"],0,"Real-time applications such as video calls and online gaming need low Latency. Bulk transfers just take a little longer.","1.3 Bandwidth and Throughput"],
+[2,"A user opens a web browser and requests a page. Which role does the browser play?",["Server","Client","Switch","Firewall"],1,"The browser is client software that requests a service. The web server software responds with the page.","2.1 Clients and Servers"],
+[2,"Which server translates a name such as example.com into an IP address?",["DHCP server","File server","DNS server","Print server"],2,"DNS (Domain Name System) maps human-friendly names to IP addresses. DHCP assigns addresses to hosts.","2.1 Clients and Servers"],
+[2,"Which network component filters traffic according to security rules to protect a network?",["Firewall","Hub cable","NIC","Modem"],0,"A firewall permits or blocks traffic based on rules. It may be a dedicated device or a feature inside a router.","2.2 Network Components"],
+[2,"What is the role of a NIC (Network Interface Card)?",["It connects a host to the network medium","It assigns IP addresses to all hosts","It stores web pages","It encrypts the Internet"],0,"A NIC, wired or wireless, is the hardware that lets a device send and receive data on the network.","2.2 Network Components"],
+[2,"Which ISP connection sends data over telephone lines, using different frequencies than voice calls?",["DSL","Satellite","Cable","Bluetooth"],0,"DSL uses the existing telephone line, so the phone and the Internet can be used at the same time.","2.3 ISP Connectivity Options"],
+[2,"Which ISP connection shares the coaxial infrastructure used for cable TV?",["Cable","Fiber-to-the-home","Dial-up","NFC"],0,"Cable Internet runs over coaxial cable using a cable modem, and the bandwidth is shared with neighbors in the area.","2.3 ISP Connectivity Options"],
+[2,"Which ISP option works in remote areas but has high Latency because signals travel to a satellite and back?",["Satellite","Fiber-optic","DSL","Ethernet"],0,"Satellite Internet covers places without cables, but the long distance adds noticeable delay.","2.3 ISP Connectivity Options"],
+[2,"Which ISP option typically offers the highest bandwidth by using light pulses over glass?",["Dial-up","DSL","Fiber-optic connection","Cellular 2G"],2,"Fiber-optic connections, such as fiber to the home, provide very high speeds and low interference.","2.3 ISP Connectivity Options"],
+[3,"Why is an open public Wi-Fi hotspot risky?",["Traffic may be unencrypted and visible to others","It has no SSID","It always blocks websites","It works only with fiber"],0,"Without encryption, others on the network may capture your data. Use a VPN and HTTPS websites on public Wi-Fi.","3.1 Wireless Networks"],
+[3,"What is an advantage of a WLAN compared with a wired LAN?",["Mobility and no need to run cables to each device","No interference","Always faster than fiber","Not affected by distance"],0,"WLANs let users move around and connect easily, but they are more exposed to interference and security risks.","3.1 Wireless Networks"],
+[3,"What is it called when a phone shares its cellular Internet connection with a laptop?",["Tethering (mobile hotspot)","Roaming only","Port mirroring","Subnetting"],0,"Tethering turns the phone into a hotspot, so other devices use its cellular data connection.","3.2 Mobile Device Connectivity"],
+[3,"What does turning on Airplane mode do on a mobile device?",["Disables wireless radios such as cellular, Wi-Fi and Bluetooth","Increases Bandwidth","Changes the SSID","Updates the firmware"],0,"Airplane mode turns off the device’s wireless transmissions. Wi-Fi and Bluetooth can usually be turned back on individually.","3.2 Mobile Device Connectivity"],
+[3,"What is Bluetooth pairing?",["Establishing a trusted connection between two Bluetooth devices","Connecting a router to the ISP","Assigning an IP address by DHCP","Splitting a signal over two cables"],0,"Pairing introduces two devices to each other, often with a confirmation code, so they can connect securely.","3.2 Mobile Device Connectivity"],
+[4,"Smart thermostats, cameras and speakers that connect to a home network are examples of what?",["IoT devices","WAN links","Intermediary servers","Network media"],0,"IoT (Internet of Things) devices are everyday objects connected to the network. Secure them with strong passwords and updates.","4.1 Home Network Basics"],
+[4,"What does a modem do in a home network?",["Connects the home to the ISP by converting signals between the ISP medium and the home network","Assigns names to hosts","Creates the SSID","Blocks all incoming traffic"],0,"The modem (cable, DSL or fiber terminal) connects to the ISP, and the home router then connects to the modem.","4.1 Home Network Basics"],
+[4,"Which home networking technology sends data over the existing electrical wiring?",["Powerline networking","NFC","GPS","Bluetooth"],0,"Powerline adapters plug into wall outlets and use the home’s electrical wiring to extend the network.","4.2 Network Technologies in the Home"],
+[4,"Compared with 2.4 GHz, what does the 5 GHz Wi-Fi band typically offer?",["Higher speeds and less interference, but shorter range","Longer range through walls","No security options","Slower speeds but more channels"],0,"5 GHz has more channels and less congestion, but its signal covers a smaller area and passes through walls less well.","4.3 Wireless Standards"],
+[4,"Which IEEE standard corresponds to Wi-Fi 6?",["802.11b","802.11n","802.11ac","802.11ax"],3,"Wi-Fi 6 is 802.11ax. Wi-Fi 5 is 802.11ac and Wi-Fi 4 is 802.11n.","4.3 Wireless Standards"],
+[4,"When setting up a new home router, which setting should you change first for security?",["The default administrator password","The cable color","The router’s brand name","The Bandwidth of the ISP"],0,"Default credentials are public. Changing the admin password, choosing a unique SSID and enabling WPA2/WPA3 are basic steps.","4.4 Set Up a Home Router"],
+[4,"Why should you keep a home router’s firmware updated?",["To fix bugs and security vulnerabilities","To change the ISP","To increase the cable length","To remove the SSID"],0,"Firmware updates patch known vulnerabilities and improve stability and features.","4.4 Set Up a Home Router"]
+];
+var CH={1:"Communications in a Connected World",2:"Network Components, Types, and Connections",3:"Wireless and Mobile Networks",4:"Build a Home Network"};
+var $=function(id){return document.getElementById(id)};
+var list=[],idx=0,right=0,missed=[],answered=false;
+
+function show(id){["home","quiz","summary"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)});window.scrollTo(0,0)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+function buildMenu(){
+  var h="";
+  for(var c=1;c<=4;c++){var n=Q.filter(function(q){return q[0]===c}).length;
+    h+='<button class="mode" data-c="'+c+'"><b>Chapter '+c+'</b><span>'+CH[c]+' · '+n+' questions</span></button>'}
+  h+='<button class="mode all" data-c="0"><b>Final Exam</b><span>All 56 questions, mixed from chapters 1–4</span></button>';
+  $("modes").innerHTML=h;
+  Array.prototype.forEach.call(document.querySelectorAll(".mode"),function(b){
+    b.onclick=function(){var c=+b.getAttribute("data-c");
+      start(shuffle(c?Q.filter(function(q){return q[0]===c}):Q))}});
+}
+
+function start(qs){list=qs;idx=0;right=0;missed=[];show("quiz");render()}
+
+function render(){
+  var q=list[idx];answered=false;
+  $("pbar").style.width=(idx/list.length*100)+"%";
+  $("pcount").textContent="Question "+(idx+1)+" of "+list.length;
+  $("pscore").textContent="Correct: "+right;
+  $("qtag").textContent="Chapter "+q[0]+" · "+(q[5]||CH[q[0]]);
+  $("qtext").textContent=q[1];
+  $("exp").classList.add("hidden");$("next").classList.add("hidden");
+  var order=shuffle([0,1,2,3]),box=$("opts");box.innerHTML="";
+  order.forEach(function(oi){
+    var b=document.createElement("button");b.className="opt";b.textContent=q[2][oi];
+    b.onclick=function(){pick(b,oi,box)};box.appendChild(b)});
+}
+
+function pick(btn,oi,box){
+  if(answered)return;answered=true;
+  var q=list[idx],ok=oi===q[3];
+  Array.prototype.forEach.call(box.children,function(b){b.disabled=true;if(b.textContent===q[2][q[3]])b.classList.add("ok")});
+  if(ok){right++}else{btn.classList.add("bad");missed.push(q)}
+  $("pscore").textContent="Correct: "+right;
+  $("pbar").style.width=((idx+1)/list.length*100)+"%";
+  var e=$("exp");e.innerHTML='<strong class="'+(ok?"ok":"bad")+'">'+(ok?"Correct!":"Not quite.")+'</strong> ';
+  e.appendChild(document.createTextNode(q[4]));e.classList.remove("hidden");
+  $("next").textContent=idx===list.length-1?"See results":"Next";
+  $("next").classList.remove("hidden");
+}
+
+$("next").onclick=function(){if(idx<list.length-1){idx++;render()}else finish()};
+$("quit").onclick=function(){show("home")};
+$("home2").onclick=function(){show("home")};
+$("retry").onclick=function(){start(shuffle(missed))};
+
+function finish(){
+  var p=Math.round(right/list.length*100);
+  $("pct").textContent=p+"%";
+  $("detail").textContent=right+" out of "+list.length+" correct"+(p>=80?" – great job, you are interview ready!":p>=60?" – good, review the missed topics.":" – keep practicing, you will get there.");
+  $("retry").classList.toggle("hidden",missed.length===0);
+  show("summary");
+}
+buildMenu();
+</script>
+</body>
+</html>
